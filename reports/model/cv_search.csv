@@ -1,0 +1,9 @@
+model,parameters,mean_pr_auc,std_pr_auc
+Logistic regression,{'logisticregression__C': 0.3},0.2408009591303697,0.006894460414302871
+Logistic regression,{'logisticregression__C': 1.0},0.24141270601575548,0.006507006548097182
+Decision tree,"{'decisiontreeclassifier__max_depth': 6, 'decisiontreeclassifier__min_samples_leaf': 20}",0.3563371330683236,0.019921407761107485
+Decision tree,"{'decisiontreeclassifier__max_depth': 10, 'decisiontreeclassifier__min_samples_leaf': 20}",0.33218169997179636,0.02317291226195853
+Random forest,{'randomforestclassifier__min_samples_leaf': 10},0.39151104473732445,0.025811391809809528
+Random forest,{'randomforestclassifier__min_samples_leaf': 25},0.3944163696999527,0.02585919387356468
+Gradient boosting,{'histgradientboostingclassifier__max_leaf_nodes': 15},0.39186525594536065,0.01778692125893359
+Gradient boosting,{'histgradientboostingclassifier__max_leaf_nodes': 31},0.3896741772430807,0.016890349550208315
