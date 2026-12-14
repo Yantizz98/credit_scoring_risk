@@ -1,0 +1,11 @@
+.venv/
+data/
+reports/
+artifacts/
+__pycache__/
+.idea/
+.env
+*.zip
+ml-container/
+tests/
+.git/

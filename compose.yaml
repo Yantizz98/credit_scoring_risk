@@ -1,0 +1,74 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: credit_risk
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the terminal}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d credit_risk"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  prepare:
+    build: .
+    profiles: [pipeline]
+    command: python scripts/run_data_stage.py --input /app/data/raw/cs-training.csv
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/credit_risk
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./data/processed:/app/data/processed
+      - ./reports/eda:/app/reports/eda
+    depends_on:
+      db:
+        condition: service_healthy
+
+  trainer:
+    build: .
+    profiles: [pipeline]
+    command: python train.py
+    volumes:
+      - ./data/processed:/app/data/processed:ro
+      - ./artifacts:/app/artifacts
+      - ./reports/model:/app/reports/model
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+
+  documents:
+    build: .
+    profiles: [pipeline]
+    command: python scripts/build_deliverables.py
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./reports:/app/reports:ro
+      - ./docs:/app/docs
+    depends_on:
+      trainer:
+        condition: service_completed_successfully
+
+  api:
+    build: .
+    command: python -m uvicorn api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+
+  web:
+    build: .
+    command: python -m streamlit run app.py --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./reports:/app/reports:ro
+
+volumes:
+  pgdata:
