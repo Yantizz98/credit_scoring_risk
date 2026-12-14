@@ -1,0 +1,74 @@
+{
+  "model": "Gradient boosting",
+  "threshold": 0.10722675117773334,
+  "feature_columns": [
+    "revolving_utilization",
+    "late_30_59",
+    "debt_ratio",
+    "monthly_income",
+    "open_credit_lines",
+    "late_90",
+    "real_estate_loans",
+    "late_60_89",
+    "dependents",
+    "total_late_payments",
+    "monthly_income_missing",
+    "dependents_missing"
+  ],
+  "tuned_parameters": {
+    "Logistic regression": {
+      "logisticregression__C": 1.0
+    },
+    "Decision tree": {
+      "decisiontreeclassifier__max_depth": 6,
+      "decisiontreeclassifier__min_samples_leaf": 20
+    },
+    "Random forest": {
+      "randomforestclassifier__min_samples_leaf": 25
+    },
+    "Gradient boosting": {
+      "histgradientboostingclassifier__max_leaf_nodes": 15
+    }
+  },
+  "cv_folds": 3,
+  "cv_subset_rows": 30000,
+  "inference_ms_p95_local": 6.2295750016346565,
+  "training_medians": {
+    "revolving_utilization": 0.153992781,
+    "late_30_59": 0.0,
+    "debt_ratio": 0.367813343,
+    "monthly_income": 5366.0,
+    "open_credit_lines": 8.0,
+    "late_90": 0.0,
+    "real_estate_loans": 1.0,
+    "late_60_89": 0.0,
+    "dependents": 0.0,
+    "total_late_payments": 0.0,
+    "monthly_income_missing": 0.0,
+    "dependents_missing": 0.0
+  },
+  "random_state": 42,
+  "rows": {
+    "train": 90000,
+    "validation": 30000,
+    "test": 30000
+  },
+  "event_rate_test": 0.06683333333333333,
+  "validation_pr_auc": 0.4071139960716168,
+  "operating_point_test": {
+    "accuracy": 0.8665,
+    "roc_auc": 0.8617713619149128,
+    "pr_auc": 0.4022739702439072,
+    "brier": 0.04911582397475588,
+    "precision": 0.284389823199655,
+    "recall": 0.65785536159601,
+    "f1": 0.397109739575493,
+    "f2": 0.5210143782588087,
+    "balanced_accuracy": 0.769649238218973,
+    "tn": 24676,
+    "fp": 3319,
+    "fn": 686,
+    "tp": 1319
+  },
+  "sklearn_version": "1.10.0"
+}
